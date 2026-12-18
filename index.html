@@ -182,6 +182,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline
 .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .85rem; }
 .summary-item { font-size: .9rem; line-height: 1.45; color: #3d4b55; }
 .summary-item strong { color: var(--navy); }
+.portfolio-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--soft); color: var(--navy); padding: .08rem .3rem; border-radius: 4px; overflow-wrap: anywhere; }
+.portfolio-image-stack .portfolio-logo-image:only-child { flex: 0 0 100%; width: 100%; }
 .portfolio-content p { margin: 0 0 .85rem; }
 details.pedagogy-block { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .85rem; }
 details.pedagogy-block summary { cursor: pointer; font-weight: 700; color: var(--navy); padding: .35rem 0; }
@@ -283,11 +285,12 @@ details.pedagogy-block p { font-size: .95rem; }
     <div class="wrap">
         <div class="section-head">
             <h2 id="projects-heading">Selected Learning Design Projects</h2>
-            <p>Eight projects spanning formation, adaptive learning, assessment analytics, and learning tools. Each snapshot gives the role, outcome, design lens, and technical scope; open the design notes for the fuller rationale.</p>
+            <p>Nine projects spanning formation, adaptive learning, assessment analytics, and learning tools. Each snapshot gives the role, outcome, design lens, and technical scope; open the design notes for the fuller rationale.</p>
         </div>
         <nav id="projects-index" class="project-index" aria-label="Project index">
             <p class="index-label">Jump to a project</p>
             <ol>
+<li><a href="#hosty-tutor">Hosty Tutor – Adaptive AI Tutoring Agent</a></li>
 <li><a href="#learncat">LearnCAT: Diocese of Baton Rouge</a></li>
 <li><a href="#cyril-ocia">Cyril-OCIA Training Chatbot</a></li>
 <li><a href="#lxpython">LXPython – Mobile-First Instruction Environment</a></li>
@@ -299,10 +302,43 @@ details.pedagogy-block p { font-size: .95rem; }
             </ol>
         </nav>
         <div class="project-list">
+<article class="project-card portfolio-item featured-visual" id="hosty-tutor" aria-labelledby="hosty-tutor-title">
+            <div class="portfolio-logo-container">
+                <div class="portfolio-image-stack">
+                    <img class="portfolio-logo-image" src="images/optimized/hosty-tutor-architecture-1200.webp" srcset="images/optimized/hosty-tutor-architecture-640.webp 640w, images/optimized/hosty-tutor-architecture-1200.webp 1200w" sizes="(max-width: 900px) 88vw, 500px" width="1200" height="786" loading="eager" fetchpriority="high" alt="Hosty multi-agent architecture diagram showing the Hosty Tutor sub-agent">
+                </div>
+            </div>
+            <div class="portfolio-content">
+                <h3 id="hosty-tutor-title">Hosty Tutor – Adaptive AI Tutoring Agent</h3>
+                <div class="coursework-tags">Project: Design an adaptive AI tutor that distinguishes evidence of mastery from guessing.</div>
+                <p class="project-status">Status: Working application; research prototype</p>
+                <div class="interview-summary">
+                    <div class="interview-summary-title">Project snapshot</div>
+                    <div class="summary-grid">
+                        <div class="summary-item"><strong>Role:</strong> Learning designer, instruction architect, and developer of the adaptive tutoring layer inside Hosty.</div>
+                        <div class="summary-item"><strong>Outcome:</strong> A mastery-based tutor with placement, misconception feedback, confidence calibration, spaced review, and a learner-declared “not sure” option.</div>
+                        <div class="summary-item"><strong>Design lens:</strong> Mastery-based scaffolding, diagnostic feedback, confidence calibration, spaced repetition, and white-box telemetry.</div>
+                        <div class="summary-item"><strong>Technical scope:</strong> Google ADK 2.0 multi-agent orchestration, Tutor-MCP (BKT, FSRS, Rasch/IRT), learner memory, PWA chat interface, and educator reports.</div>
+                    </div>
+                </div>
+                <p>Hosty Tutor is the adaptive tutoring sub-agent inside Hosty, a multi-agent assistant built on Google ADK 2.0. It was developed to tutor the development and programming concepts that adult volunteers needed while building the Catholic Ride Share application, using Python and Linux shell tasks drawn from the real project rather than a generic item bank.</p>
+                <p>Hosty Tutor relies on Tutor-MCP, a deterministic learning engine that updates a per-concept mastery estimate after each graded response, schedules spaced review, relates learner ability to item difficulty, and keeps an interpretable record. My work added an auditable behavioral instruction layer around that engine: a session check-in, placement-first quizzing, interleaved review, a representation ladder with support fading, diagnostic misconception tagging, confidence calibration, and educator reports that separate studied, quizzed, and evidentiary records.</p>
+                <p>A key design decision is the learner-declared “not sure” option on every scored item. Selecting it records <code>success=false</code> so the mastery estimate falls instead of crediting a guess, but it is not tagged as a misconception and does not count toward the twice-rule; the tutor treats it as an unformulated gap and routes the learner toward further instruction. I analyze that distinction between uncertainty and an absence of conceptual understanding in my <a href="https://adaptive.educatebarry.co/">scholarly writing sample on Hosty Tutor’s “not sure” design</a>.</p>
+                <p>Hosty Tutor is an active research prototype rather than a validated intervention. No efficacy trial has been conducted, and the pedagogical rules are documented as design choices grounded in learning-science mechanisms, not proven outcomes.</p>
+                <details class="pedagogy-block">
+                    <summary>Academic and technical design notes</summary>
+                    <p><strong>Applied learning principle: Mastery-based scaffolding and feedback.</strong> Instruction moves from worked examples and other temporary supports toward independent problem solving, with support withdrawn as competence grows (Sweller &amp; Cooper, 1985; Renkl &amp; Atkinson, 2003). The tutor matches guidance to the learner’s current level (Kalyuga et al., 2003) and treats wrong answers diagnostically, aiming feedback at the specific wrong idea rather than only at correctness (Hattie &amp; Timperley, 2007).</p>
+                    <p><strong>Adaptive record and calibration.</strong> Mastery is held as an interpretable per-concept estimate rather than a single opaque score (Corbett &amp; Anderson, 1995), using Bayesian Knowledge Tracing, FSRS review scheduling, and a Rasch/IRT ability signal through Tutor-MCP. Learners predict performance before grading so the system can report calibration honestly (Koriat &amp; Goldsmith, 1996); a trend or mastery claim requires at least three comparable evidence points.</p>
+                    <p><strong>Technical design.</strong> Hosty is a multi-agent system on Google ADK 2.0 with separate worker agents, an orchestrator, and MCP tool servers. Hosty Tutor is the <code>tutor_agent</code> routed for <code>/learn</code> sessions and <code>/tutorreport</code> educator reviews. The PWA chat interface talks to the tutor agent, while Tutor-MCP persists learner state, misconception records, and review schedules; instruction rules are pinned by automated regression guards.</p>
+                    <p><strong>Scope and limits.</strong> Hosty Tutor is a research prototype. The mechanism-to-product mapping is my design synthesis: the cited studies support learning-science mechanisms, not this implementation, and no efficacy trial of Hosty Tutor has been conducted.</p>
+                </details>
+            </div>
+        <p class="back-index"><a href="#projects-index">Back to project index</a></p>
+        </article>
 <article class="project-card portfolio-item featured-visual" id="learncat" aria-labelledby="learncat-title">
             <div class="portfolio-logo-container">
                 <div class="portfolio-image-stack">
-                    <img class="portfolio-logo-image" src="images/optimized/LearnCAT-view-1200.webp" srcset="images/optimized/LearnCAT-view-640.webp 640w, images/optimized/LearnCAT-view-1200.webp 1200w" sizes="(max-width: 900px) 88vw, 500px" width="1200" height="750" loading="eager" fetchpriority="high" alt="LearnCAT course page view">
+                    <img class="portfolio-logo-image" src="images/optimized/LearnCAT-view-1200.webp" srcset="images/optimized/LearnCAT-view-640.webp 640w, images/optimized/LearnCAT-view-1200.webp 1200w" sizes="(max-width: 900px) 88vw, 500px" width="1200" height="750" loading="lazy" decoding="async" alt="LearnCAT course page view">
                     <img class="portfolio-logo-image" src="images/optimized/LearnCAT_product_view-1200.webp" srcset="images/optimized/LearnCAT_product_view-640.webp 640w, images/optimized/LearnCAT_product_view-1200.webp 1200w" sizes="(max-width: 900px) 88vw, 500px" width="1200" height="750" loading="lazy" decoding="async" alt="LearnCAT product view">
                     <img class="portfolio-logo-image" src="images/optimized/LearnCAT_quiz_view-1200.webp" srcset="images/optimized/LearnCAT_quiz_view-640.webp 640w, images/optimized/LearnCAT_quiz_view-1200.webp 1200w" sizes="(max-width: 900px) 88vw, 500px" width="1200" height="750" loading="lazy" decoding="async" alt="LearnCAT quiz view">
                 </div>

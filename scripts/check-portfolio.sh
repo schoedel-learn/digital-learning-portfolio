@@ -36,10 +36,12 @@ require_fixed '<a class="social-link" href="https://github.com/schoedel-learn" t
 require_fixed '<a class="social-link" href="https://www.linkedin.com/in/barrypschoedel" target="_blank" rel="noopener noreferrer">' "LinkedIn footer link is not the exact expected link"
 require_fixed 'id="projects-index"' "Missing project index"
 require_fixed 'src="images/optimized/LearnCAT-view-1200.webp"' "LearnCAT primary image is not using the optimized local asset markup"
+require_fixed 'src="images/optimized/hosty-tutor-architecture-1200.webp"' "Hosty Tutor image is not using the optimized local asset markup"
+require_fixed 'id="hosty-tutor"' "Missing Hosty Tutor project section"
 require_fixed 'alt="LearnCAT course page view"' "LearnCAT primary image alt text is missing"
 require_fixed 'family heritage research connected to Germany and the Schoedel family name' "Socio-cultural portfolio item is missing the Schoedel Germany heritage framing"
 
-for slug in learncat cyril-ocia lxpython xapi-monitor carmelito drm linux-terminal sociocultural-history; do
+for slug in hosty-tutor learncat cyril-ocia lxpython xapi-monitor carmelito drm linux-terminal sociocultural-history; do
   require_fixed "id=\"$slug\"" "Missing project section id: $slug"
 done
 
@@ -62,9 +64,9 @@ import os, re, sys
 path = sys.argv[1]
 raw = open(path, encoding="utf-8").read()
 articles = re.findall(r'<article class="project-card[^>]*>', raw)
-assert len(articles) == 8, f"Expected 8 project cards, found {len(articles)}"
+assert len(articles) == 9, f"Expected 9 project cards, found {len(articles)}"
 imgs = re.findall(r'<img\b[^>]*>', raw)
-assert len(imgs) == 24, f"Expected 24 project images, found {len(imgs)}"
+assert len(imgs) == 25, f"Expected 25 project images, found {len(imgs)}"
 for tag in imgs:
     src = re.search(r'src="([^"]+)"', tag).group(1)
     assert not src.startswith("http"), f"External image src: {src}"
