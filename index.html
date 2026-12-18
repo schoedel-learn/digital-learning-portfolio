@@ -77,20 +77,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outlin
   background-size: 44px 44px; mask-image: linear-gradient(to bottom, #000, transparent 88%);
 }
 .site-header .wrap { position: relative; z-index: 1; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid rgba(255,255,255,.16); }
-.brand { display: inline-flex; align-items: center; gap: .65rem; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
-.brand:hover { color: #fff; }
-.brand-mark { width: 2rem; height: 2rem; border-radius: 9px; background: #fff; color: var(--navy); display: grid; place-items: center; font-size: .8rem; font-weight: 800; letter-spacing: -.02em; }
+.topbar { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid rgba(255,255,255,.16); }
 .topnav { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
 .topnav a { color: #dceff2; text-decoration: none; font-size: .86rem; font-weight: 600; padding: .4rem 0; }
 .topnav a:hover { color: #fff; text-decoration: underline; }
 .topnav .nav-cta { background: #fff; color: var(--navy); padding: .5rem .95rem; border-radius: 999px; text-decoration: none; }
 .topnav .nav-cta:hover { background: #e8f3f5; color: var(--navy); text-decoration: none; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: end; padding-top: clamp(2.25rem, 5vw, 4rem); }
+.hero { padding-top: clamp(2.1rem, 4.5vw, 3.6rem); max-width: 64rem; }
 .eyebrow { margin: 0 0 .7rem; text-transform: uppercase; letter-spacing: .15em; font-size: .74rem; font-weight: 700; color: #9ed4dd; }
 .site-header h1 { margin: 0; font-size: clamp(2.8rem, 2rem + 3.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em; }
 .tagline { margin: .8rem 0 0; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); font-weight: 550; color: #c7e5ea; }
-.intro { max-width: 38rem; margin: 0 0 1.25rem; font-size: .98rem; line-height: 1.65; color: #e6f2f5; }
+.intro { max-width: 62ch; margin: 1.15rem 0 1.45rem; font-size: 1rem; line-height: 1.65; color: #e6f2f5; }
 .header-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .55rem .95rem; border: 1px solid rgba(255,255,255,.32); border-radius: 12px; color: #fff; text-decoration: none; font-weight: 650; font-size: .88rem; background: rgba(255,255,255,.06); }
 .btn:hover { background: rgba(255,255,255,.15); color: #fff; }
@@ -107,15 +104,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outlin
 .section-head { margin-bottom: 1.35rem; }
 .section-head p, .section-intro { margin: 0; max-width: 52rem; color: var(--muted); font-size: .98rem; }
 .section-intro { margin-bottom: 1.4rem; }
-
-/* Project index */
-.project-index { margin: 0 0 1.75rem; }
-.index-label { margin: 0 0 .6rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); }
-.project-index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; counter-reset: project; }
-.project-index li { margin: 0; }
-.project-index a { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .8rem .35rem .45rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .82rem; font-weight: 600; line-height: 1.25; color: var(--navy); transition: border-color .15s ease, background .15s ease; }
-.project-index a::before { content: counter(project); display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; margin-right: .45rem; border-radius: 50%; background: var(--soft); color: var(--teal); font-size: .68rem; font-weight: 800; flex: 0 0 auto; counter-increment: project; }
-.project-index a:hover { background: var(--soft); border-color: #c9d7e3; text-decoration: none; }
 
 /* Project cards */
 .project-list { display: flex; flex-direction: column; gap: 1.35rem; }
@@ -173,7 +161,6 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
 .footer-bottom a { color: #fff; }
 
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; align-items: start; gap: 1.35rem; }
   .project-card { grid-template-columns: 1fr; }
   .portfolio-logo-container { position: static; border-right: 0; border-bottom: 1px solid var(--line); padding: .7rem; }
   .portfolio-image-stack { aspect-ratio: 16 / 10; }
@@ -185,12 +172,11 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
   .topnav a:not(.nav-cta) { display: none; }
   .site-header h1 { font-size: clamp(2.35rem, 2rem + 4vw, 3rem); }
   .header-actions .btn { flex: 1 1 calc(50% - .55rem); }
-  .project-index a { font-size: .78rem; }
   .portfolio-image-stack { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
-  .site-header, .site-footer, .project-index, .back-index { background: #fff !important; color: #000 !important; }
+  .site-header, .site-footer, .back-index { background: #fff !important; color: #000 !important; }
   .project-card { break-inside: avoid; box-shadow: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
 }
@@ -204,7 +190,6 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
 <header class="site-header" id="top">
     <div class="wrap">
         <nav class="topbar" aria-label="Primary">
-            <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">BS</span><span>Barry Schoedel</span></a>
             <div class="topnav">
                 <a href="#projects">Projects</a>
                 <a href="https://data.educatebarry.co/">Data Science</a>
@@ -213,20 +198,16 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
                 <a class="nav-cta" href="mailto:barry@schoedeldesign.ai">Email</a>
             </div>
         </nav>
-        <div class="hero-grid">
-            <div class="hero-main">
-                <p class="eyebrow">Learning Design Portfolio</p>
-                <h1>Barry Schoedel</h1>
-                <p class="tagline">Learning designer &amp; technologist</p>
-            </div>
-            <div class="hero-side">
-                <p class="intro">I am an instructional designer and adult-learning specialist with 16 years of experience designing formation, training, and certification programs for large membership organizations, including nine years in supervisory and director-level roles. My work focuses on adult learning, assessment, and AI-supported learning design.</p>
-                <div class="header-actions" aria-label="Primary links">
-                    <a class="btn btn-primary" href="mailto:barry@schoedeldesign.ai">Email Barry</a>
-                    <a class="btn" href="assets/Schoedel_Resume_Instructional_Design.pdf">Resume (PDF)</a>
-                    <a class="btn" href="https://adaptive.educatebarry.co/">Writing Sample</a>
-                    <a class="btn" href="https://portfolio.educatebarry.co/">Web &amp; App Portfolio</a>
-                </div>
+        <div class="hero">
+            <p class="eyebrow">Learning Design Portfolio</p>
+            <h1>Barry Schoedel</h1>
+            <p class="tagline">Learning designer &amp; technologist</p>
+            <p class="intro">I am an instructional designer and adult-learning specialist with 16 years of experience designing formation, training, and certification programs for large membership organizations, including nine years in supervisory and director-level roles. My work focuses on adult learning, assessment, and AI-supported learning design.</p>
+            <div class="header-actions" aria-label="Primary links">
+                <a class="btn btn-primary" href="mailto:barry@schoedeldesign.ai">Email Barry</a>
+                <a class="btn" href="assets/Schoedel_Resume_Instructional_Design.pdf">Resume (PDF)</a>
+                <a class="btn" href="https://adaptive.educatebarry.co/">Writing Sample</a>
+                <a class="btn" href="https://portfolio.educatebarry.co/">Web &amp; App Portfolio</a>
             </div>
         </div>
     </div>
@@ -240,25 +221,11 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
             <h2 id="projects-heading">Selected Learning Design Projects</h2>
             <p>Nine projects spanning formation, adaptive learning, assessment analytics, and learning tools. Each snapshot gives the role, outcome, design lens, and technical scope; open the design notes for the fuller rationale.</p>
         </div>
-        <nav id="projects-index" class="project-index" aria-label="Project index">
-            <p class="index-label">Jump to a project</p>
-            <ol>
-<li><a href="#hosty-tutor">Hosty Tutor – Adaptive AI Tutoring Agent</a></li>
-<li><a href="#learncat">LearnCAT: Diocese of Baton Rouge</a></li>
-<li><a href="#cyril-ocia">Cyril-OCIA Training Chatbot</a></li>
-<li><a href="#lxpython">LXPython – Mobile-First Instruction Environment</a></li>
-<li><a href="#xapi-monitor">xAPI LRS and Statement Monitor</a></li>
-<li><a href="#carmelito">Carmelito – Carmelite Formation Companion</a></li>
-<li><a href="#drm">DRM – Diocesan Relationship Manager</a></li>
-<li><a href="#linux-terminal">Linux Terminal Learning Application and Glossary</a></li>
-<li><a href="#sociocultural-history">Socio-cultural History and Heritage Learning</a></li>
-            </ol>
-        </nav>
         <div class="project-list">
 <article class="project-card portfolio-item featured-visual" id="hosty-tutor" aria-labelledby="hosty-tutor-title">
             <div class="portfolio-logo-container">
                 <div class="portfolio-image-stack">
-                    <img class="portfolio-logo-image" src="images/optimized/hosty-tutor-architecture-1200.webp" srcset="images/optimized/hosty-tutor-architecture-640.webp 640w, images/optimized/hosty-tutor-architecture-1200.webp 1200w" sizes="(max-width: 900px) 88vw, 500px" width="1200" height="786" loading="eager" fetchpriority="high" alt="Hosty multi-agent architecture diagram showing the Hosty Tutor sub-agent">
+                    <img class="portfolio-logo-image" src="images/optimized/hosty-tutor-session-1200.webp" srcset="images/optimized/hosty-tutor-session-640.webp 640w, images/optimized/hosty-tutor-session-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 500px" width="1200" height="900" loading="eager" fetchpriority="high" alt="Hosty Tutor chat response teaching a Python assignment, bare expression, and function call and asking the learner to predict the output before running the code">
                 </div>
             </div>
             <div class="portfolio-content">
