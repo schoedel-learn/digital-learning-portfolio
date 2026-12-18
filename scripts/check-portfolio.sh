@@ -35,6 +35,7 @@ require_fixed '<a class="skip-link" href="#main">Skip to main content</a>' "Miss
 require_fixed '<a class="social-link" href="https://github.com/schoedel-learn" target="_blank" rel="noopener noreferrer">' "GitHub footer link is not the exact expected link"
 require_fixed '<a class="social-link" href="https://www.linkedin.com/in/barrypschoedel" target="_blank" rel="noopener noreferrer">' "LinkedIn footer link is not the exact expected link"
 reject_fixed 'id="projects-index"' "Project index menu should stay removed"
+reject_fixed 'Back to project index' "Stale project index back link should be removed"
 require_fixed 'src="images/optimized/LearnCAT-view-1200.webp"' "LearnCAT primary image is not using the optimized local asset markup"
 require_fixed 'src="images/optimized/hosty-tutor-session-1200.webp"' "Hosty Tutor image is not using the optimized local asset markup"
 require_fixed 'id="hosty-tutor"' "Missing Hosty Tutor project section"
