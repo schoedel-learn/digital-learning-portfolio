@@ -181,6 +181,76 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
 }
 
+
+/* Polish pass */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgba(15,111,122,.18); }
+.site-header { border-radius: 0 0 26px 26px; }
+.topbar { padding: 1rem 0; }
+.topnav { gap: 1.25rem; }
+.topnav a { letter-spacing: .01em; }
+.hero { padding-top: clamp(2.4rem, 5vw, 4rem); padding-bottom: .25rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .7rem; margin-bottom: .9rem; }
+.eyebrow::before { content: ""; width: 2rem; height: 1px; background: #7fd3d9; }
+.site-header h1 { font-size: clamp(3rem, 2rem + 4.1vw, 5rem); letter-spacing: -.045em; text-wrap: balance; }
+.tagline { margin-top: .95rem; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #8fd6de; }
+.intro { margin: 1.25rem 0 1.55rem; font-size: 1.02rem; line-height: 1.7; color: rgba(230,242,245,.9); }
+.header-actions { gap: .6rem; }
+.btn { min-height: 44px; padding: .65rem 1rem; border-radius: 10px; letter-spacing: .005em; transition: transform .16s ease, background .16s ease, box-shadow .16s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.section { padding: clamp(2.75rem, 5vw, 4.5rem) 0; }
+.section-kicker { display: flex; align-items: center; gap: .65rem; margin: 0 0 .55rem; font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--teal); }
+.section-kicker::before { content: ""; width: 1.75rem; height: 2px; border-radius: 2px; background: var(--teal); }
+.section h2 { font-size: clamp(1.8rem, 1.4rem + 1.3vw, 2.45rem); letter-spacing: -.03em; text-wrap: balance; }
+.section-head p { font-size: 1rem; line-height: 1.65; }
+.project-list { gap: 1.5rem; counter-reset: project-card; }
+.project-card { counter-increment: project-card; border-radius: 20px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.project-card:hover { transform: translateY(-3px); border-color: #cbd9e4; box-shadow: 0 2px 4px rgba(15,48,87,.05), 0 18px 45px rgba(15,48,87,.09); }
+.portfolio-content h3::before { content: counter(project-card, decimal-leading-zero); display: block; margin-bottom: .4rem; font-size: .7rem; font-weight: 800; letter-spacing: .14em; color: var(--teal); }
+.portfolio-content h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.55rem); letter-spacing: -.02em; }
+.coursework-tags { max-width: 60ch; color: #54646f; }
+.project-status { border: 1px solid rgba(15,111,122,.18); margin-bottom: .95rem; }
+.interview-summary { border-radius: 14px; padding: .9rem 1rem; background: linear-gradient(180deg, #f3f8fb 0%, #edf4f8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.summary-grid { gap: .75rem 1.1rem; }
+.summary-item { font-size: .84rem; line-height: 1.5; }
+.summary-item strong { display: block; margin-bottom: .15rem; font-size: .64rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--teal); }
+.portfolio-content p { line-height: 1.68; }
+details.more-details, details.pedagogy-block { margin-top: .85rem; padding-top: 0; border-top: 0; }
+details.more-details summary, details.pedagogy-block summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 42px; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; color: var(--navy); font-size: .84rem; transition: background .15s ease, border-color .15s ease; }
+details.more-details summary::-webkit-details-marker, details.pedagogy-block summary::-webkit-details-marker { display: none; }
+details.more-details summary::after, details.pedagogy-block summary::after { content: "+"; font-size: 1.15rem; font-weight: 500; line-height: 1; color: var(--teal); }
+details[open].more-details summary::after, details[open].pedagogy-block summary::after { content: "−"; }
+details.more-details summary:hover, details.pedagogy-block summary:hover { background: var(--soft); border-color: #c9d7e3; }
+details.more-details > p:first-of-type, details.pedagogy-block > p:first-of-type { margin-top: .75rem; }
+details.more-details p, details.pedagogy-block p { line-height: 1.68; }
+@media (prefers-reduced-motion: reduce) { .project-card, .btn { transition: none; } .project-card:hover, .btn:hover { transform: none; } }
+
+/* Hero composition */
+.hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .72fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(2.1rem, 4vw, 3.25rem); max-width: none; }
+.site-header h1 { font-size: clamp(2.8rem, 1.9rem + 3.7vw, 4.45rem); }
+.hero-panel { padding: clamp(1.15rem, 2vw, 1.45rem); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: rgba(255,255,255,.06); box-shadow: 0 20px 50px rgba(3,15,30,.22); backdrop-filter: blur(8px); }
+.hero-panel .intro { margin: 0 0 1.15rem; max-width: none; font-size: .97rem; line-height: 1.66; }
+.header-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.header-actions .btn { width: 100%; padding-left: .7rem; padding-right: .7rem; text-align: center; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+}
+@media (max-width: 620px) {
+  .header-actions .btn { flex: none; }
+  .hero-panel { border-radius: 16px; }
+}
+/* Card media fills the card height on desktop */
+.project-card { align-items: stretch; }
+.portfolio-logo-container { display: flex; flex-direction: column; }
+.portfolio-image-stack { flex: 1; min-height: 340px; aspect-ratio: auto; }
+.portfolio-logo-container:has(.portfolio-logo-image:only-child) { background: #18253d; }
+.portfolio-image-stack:has(.portfolio-logo-image:only-child) { display: flex; align-items: center; justify-content: center; }
+.portfolio-image-stack:has(.portfolio-logo-image:only-child) .portfolio-logo-image { height: auto; aspect-ratio: 4 / 3; width: 100%; }
+@media (max-width: 900px) {
+  .portfolio-image-stack { min-height: 0; aspect-ratio: 16 / 10; }
+  .portfolio-image-stack:has(.portfolio-logo-image:only-child) .portfolio-logo-image { aspect-ratio: 4 / 3; }
+}
     </style>
 </head>
 <body>
@@ -199,16 +269,20 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
             </div>
         </nav>
         <div class="hero">
-            <p class="eyebrow">Learning Design Portfolio</p>
-            <h1>Barry Schoedel</h1>
-            <p class="tagline">Learning designer &amp; technologist</p>
-            <p class="intro">I am an instructional designer and adult-learning specialist with 16 years of experience designing formation, training, and certification programs for large membership organizations, including nine years in supervisory and director-level roles. My work focuses on adult learning, assessment, and AI-supported learning design.</p>
-            <div class="header-actions" aria-label="Primary links">
-                <a class="btn btn-primary" href="mailto:barry@schoedeldesign.ai">Email Barry</a>
-                <a class="btn" href="assets/Schoedel_Resume_Instructional_Design.pdf">Resume (PDF)</a>
-                <a class="btn" href="https://adaptive.educatebarry.co/">Writing Sample</a>
-                <a class="btn" href="https://portfolio.educatebarry.co/">Web &amp; App Portfolio</a>
+            <div class="hero-head">
+                <p class="eyebrow">Learning Design Portfolio</p>
+                <h1>Barry Schoedel</h1>
+                <p class="tagline">Learning designer &amp; technologist</p>
             </div>
+            <aside class="hero-panel" aria-label="About and links">
+                <p class="intro">I am an instructional designer and adult-learning specialist with 16 years of experience designing formation, training, and certification programs for large membership organizations, including nine years in supervisory and director-level roles. My work focuses on adult learning, assessment, and AI-supported learning design.</p>
+                <div class="header-actions" aria-label="Primary links">
+                    <a class="btn btn-primary" href="mailto:barry@schoedeldesign.ai">Email Barry</a>
+                    <a class="btn" href="assets/Schoedel_Resume_Instructional_Design.pdf">Resume (PDF)</a>
+                    <a class="btn" href="https://adaptive.educatebarry.co/">Writing Sample</a>
+                    <a class="btn" href="https://portfolio.educatebarry.co/">Web &amp; App Portfolio</a>
+                </div>
+            </aside>
         </div>
     </div>
 </header>
@@ -218,6 +292,7 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
 <section id="projects" class="section section-alt" aria-labelledby="projects-heading">
     <div class="wrap">
         <div class="section-head">
+            <p class="section-kicker">Selected work</p>
             <h2 id="projects-heading">Selected Learning Design Projects</h2>
             <p>Nine projects spanning formation, adaptive learning, assessment analytics, and learning tools. Each snapshot gives the role, outcome, design lens, and technical scope; open the design notes for the fuller rationale.</p>
         </div>
@@ -552,6 +627,7 @@ details.pedagogy-block p, details.more-details p { font-size: .9rem; color: #435
 
 <section id="writing" class="section">
     <div class="wrap">
+        <p class="section-kicker">Scholarly writing</p>
         <h2>Writing &amp; Research</h2>
         <article class="writing-card">
             <p class="card-kicker">Scholarly writing sample</p>
